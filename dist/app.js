@@ -1,0 +1,224 @@
+import {matches,validBox,boxLines} from './catalog.js';
+import {setupBuilder} from './builder.js';
+import {products, events, productName, safeCart, emptyCart, draft, whatsapp, tunisToday} from './order.js';
+const $ = id => document.getElementById(id);
+const panel = $('panel');
+const form = $('details');
+const storageKey = 'hlou.cart.v1';
+let box = null;
+const boxKey = 'hlou.box.v1';
+try {
+  const stored = JSON.parse(localStorage.getItem(boxKey));
+  if (validBox(stored)) box = stored;
+} catch {}
+let selected = 0, cart = emptyCart(), eventMode = false, startX, swiped = false;
+try { cart = safeCart(JSON.parse(localStorage.getItem(storageKey))); } catch {}
+const art = i => '<span class="art" data-p="'+i+'"></span>';
+const thumbs = products.slice(0,4).map((p,i) => {
+  const b = document.createElement('button');
+  b.setAttribute('aria-label', productName(p));
+  b.innerHTML = art(i);
+  b.onclick = () => i === selected ? openPanel('detail') : select(i);
+  $('thumbs').append(b);
+  return b;
+});
+for (const i of [2,3]) {
+  const card = document.createElement('button');
+  card.innerHTML = art(i) + productName(products[i]);
+  card.onclick = () => {select(i);openPanel('detail')};
+  $('giftCards').append(card);
+}
+events.forEach(e => form.elements.occasion.add(new Option(e,e)));
+function select(index) {
+  selected = (index + thumbs.length) % thumbs.length;
+  const p = products[selected];
+  $('name').textContent = p.title;
+  $('accent').textContent = p.accent;
+  $('desc').textContent = p.text;
+  $('photo').setAttribute('aria-label','Voir '+productName(p)+' en détail');
+  const frame = $('photo').firstElementChild;
+  frame.dataset.p = selected;
+  thumbs.forEach((b,i) => b.setAttribute('aria-pressed', i === selected));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
+    frame.animate([{opacity:.36},{opacity:1}],{duration:420});
+}
+$('prev').onclick = () => select(selected-1);
+$('next').onclick = () => select(selected+1);
+window.addEventListener('keydown', e => {
+  if (panel.open || e.target.matches("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') select(selected + (e.key === 'ArrowLeft'?-1:1));
+});
+$('photo').onpointerdown = e => {startX = e.clientX; swiped = false};
+$('photo').onpointerup = e => {
+  const delta = e.clientX-startX;
+  if (Math.abs(delta)>48) {swiped = true;select(selected+(delta>0?-1:1))}
+  startX = undefined;
+};
+$('photo').onpointercancel = () => {startX=undefined};
+const rows = products.map((p,i) => {
+  const row = document.createElement('div');
+  row.className = 'row';
+  row.innerHTML = art(i)+'<span>'+productName(p)+'<small>Par '+p.unit+'</small></span><div class="adjust"><button aria-label="Retirer '+productName(p)+'">−</button><output>0</output><button aria-label="Ajouter '+productName(p)+'">+</button></div>';
+  const [minus,plus] = row.querySelectorAll('button');
+  minus.onclick = () => {cart[i]--;persist()};
+  plus.onclick = () => {cart[i]++;persist()};
+  $('items').append(row);
+  return {row,minus,plus,qty:row.querySelector('output')};
+});
+function persist() {
+  try {
+    localStorage.setItem(storageKey,JSON.stringify(cart));
+    if(box) localStorage.setItem(boxKey,JSON.stringify(box));
+    else localStorage.removeItem(boxKey);
+  } catch {}
+  $('customBox').hidden=!box;
+  if(box) {
+    $('boxTitle').textContent='Coffret personnalisé · '+box.size+' pièces';
+    $('breakdown').textContent=boxLines(box).join(' · ');
+  }
+  let total = box?1:0;
+  rows.forEach(({row,minus,plus,qty},i) => {
+    row.hidden = !cart[i];
+    total += cart[i];
+    qty.value=cart[i];
+    minus.disabled = !cart[i];
+    plus.disabled = cart[i] >= 999;
+  });
+  $('emptyBasket').hidden = total!==0;
+  $('clear').hidden=$('continue').hidden=document.querySelector('.again').hidden=!total;
+  $('qty').textContent=total;
+  $('count').textContent = total;
+  $('count').hidden = total === 0;
+  $('total').textContent = total+' article'+(total>1?'s':'');
+  $('continue').disabled = $('clear').disabled = total === 0;
+  document.querySelector('.cart').setAttribute('aria-label','Mon panier, '+$('total').textContent);
+}
+$('clear').onclick = () => {cart=emptyCart();box=null;persist()};
+$('add').onclick = () => {
+  if (cart[detailId] < 999) cart[detailId]++;
+  persist();
+  openPanel('basket');
+};
+let detailId=0;
+const buildBox=setupBuilder(art,value=>{box=value;persist();openPanel('basket')});
+$('deleteBox').onclick=()=>{box=null;persist()};
+const titles = {basket:'Mon panier', builder:'Mon coffret', boxes:'Les coffrets', info:'La maison', order:'Ma commande', event:'Mon événement',review:'Ma demande'};
+const drafts = {event:null,order:null};
+function openPanel(view, productId=selected) {
+  let section = view;
+  $('notice').hidden=true;
+  if (['home','shop','about'].includes(view)) {
+    panel.close();
+    if(view==='home') select(0);
+    const target = view==='home'?document.querySelector('main'):$(view==='shop'?'boutique':'maison');
+    target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    if(view==='shop') $('shopTitle').focus({preventScroll:true});
+    return;
+  }
+  if (view === 'builder') buildBox(box);
+  if (view === 'detail') {
+    detailId=productId;
+    $('large').dataset.p = detailId;
+    $('description').textContent = products[detailId].text;
+    $('add').textContent = cart[detailId] >= 999 ? 'Voir ma sélection' : 'Ajouter à ma sélection';
+  }
+  if (view === 'event' || view === 'order') {
+    section='formStep';
+    eventMode = view === 'event';
+    form.reset();
+    for (const [key,value] of Object.entries(drafts[view] || {})) form.elements[key].value=value;
+    $('occasionFields').hidden = $('occasionFields').disabled = !eventMode;
+    $('editBasket').hidden = eventMode;
+    $('summary').textContent = eventMode ? 'Préparez votre demande de devis sur WhatsApp.' : products.map((p,i) => cart[i] ? cart[i]+' × '+productName(p) : '').filter(Boolean).join('\n');
+    if(box && !eventMode) $('summary').textContent+='\nCoffret de '+box.size+' pièces · '+boxLines(box).join(', ');
+    updateCity();
+    form.elements.date.min = tunisToday();
+    $('error').textContent='';
+  }
+  if (view === 'review') $('copy').textContent='Copier le message';
+  $('panelTitle').textContent = titles[view] || productName(products[detailId]);
+  panel.querySelectorAll('.sheet > section').forEach(el => el.hidden = el.id !== section);
+  if (!panel.open) panel.showModal();
+  panel.scrollTop=0;
+  panel.querySelector('[data-close]').focus({preventScroll:true});
+}
+document.querySelectorAll('[data-open]').forEach(b => b.onclick = e => {
+  if (b === $('photo') && swiped && e.detail > 0) {swiped=false;return}
+  openPanel(b.dataset.open);
+});
+panel.querySelector('[data-close]').onclick = () => panel.close();
+panel.addEventListener('click',e => {if (e.target === panel) panel.close()});
+form.oninput = () => {drafts[eventMode?'event':'order']=Object.fromEntries(new FormData(form))};
+form.onsubmit = e => {
+  e.preventDefault();
+  try {
+    const fields = Object.fromEntries(new FormData(form));
+    drafts[eventMode?'event':'order']=fields;
+    const message = draft(cart,fields,eventMode,tunisToday(),box);
+    $('message').textContent=message;
+    $('send').href=whatsapp(message);
+    openPanel('review');
+  } catch(err) { $('error').textContent=err.message }
+};
+$('edit').onclick = () => openPanel(eventMode?'event':'order');
+$('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText($('message').textContent);
+    $('copy').textContent='Message copié';
+  } catch {
+    const r=document.createRange();
+    r.selectNodeContents($('message'));
+    const selection=window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(r);
+    $('copy').textContent='Texte sélectionné';
+  }
+};
+
+function updateCity() {
+  const hidden=form.elements.fulfilment.value!=='livraison';
+  $('cityLabel').hidden=form.elements.city.disabled=hidden;
+}
+form.elements.fulfilment.onchange=updateCity;
+let tag='',noticeTimer;
+const filters=['','Pistache','Noisette','Pignons','Fruits','Assortiments'];
+const tagButtons=filters.map(t=>{
+  const b=document.createElement('button');
+  b.textContent=t||'Tout';
+  b.onclick=()=>{tag=t;filterList()};
+  $('tags').append(b);
+  return b;
+});
+const cards=products.map((p,i)=>{
+  const el=document.createElement('article');
+  const detail=document.createElement('button');
+  detail.className='cardFace';
+  detail.innerHTML=art(i)+'<span class="product">'+productName(p)+'</span><small>Par '+p.unit+'</small>';
+  detail.onclick=()=>openPanel('detail',i);
+  const add=document.createElement('button');
+  add.className='icon quick';
+  add.setAttribute('aria-label','Ajouter '+productName(p)+' au panier');
+  add.textContent='+';
+  add.onclick=()=>{
+    if(cart[i] >= 999) return openPanel('basket');
+    cart[i]++;
+    persist();
+    $('notice').querySelector('span').textContent=cart[i]+' × '+productName(p);
+    $('notice').hidden=false;
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(()=>{$('notice').hidden=true},3500);
+  };
+  el.append(detail,add);
+  $('list').append(el);
+  return el;
+});
+function filterList(){
+  tagButtons.forEach((b,i)=>b.setAttribute('aria-pressed',tag===filters[i]));
+  cards.forEach((el,i)=>{el.hidden=!matches(products[i],$('search').value,tag)});
+  $('empty').hidden=cards.some(el=>!el.hidden);
+}
+$('reset').onclick=()=>{tag='';$('search').value='';filterList()};
+$('search').oninput=filterList;
+filterList();
+select(0);
+persist();

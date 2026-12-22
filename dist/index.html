@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hlou Lawahedh · Pâtisserie fine à Béni Khalled</title>
+<meta name="description" content="Découvrez les pâtisseries de Hlou Lawahedh. Composez votre coffret ou préparez une demande pour votre événement sur WhatsApp.">
+<meta name="theme-color" content="#001610">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="./assets/flower.svg">
+<link rel="preload" as="image" href="./assets/collection.webp">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="menu" viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></symbol>
+<symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1.5 15h-19zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+<symbol id="present" viewBox="0 0 24 24"><path d="M2 8h20v5H2zM4 13v8h16v-8M12 8v13M12 8C0 8 6-4 12 8c6-12 12 0 0 0"/></symbol>
+<symbol id="cake" viewBox="0 0 24 24"><path d="M2 21h20M4 21v-8h16v8M7 13V8h10v5M12 8V6M12 1q-4 5 0 5t0-5M4 16q2 3 4 0 2 3 4 0 2 3 4 0 2 3 4 0"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 17a10 10 0 1 1 3 3L2 22z"/><path fill="currentColor" stroke="none" d="M8 6.5c-1.1.3-2.1 2.1-.9 4.6 1.3 2.8 4 5.3 7.1 6 1.7.4 3.5-.6 3.5-2.2 0-.4-2.9-2.1-3.3-1.7l-1.2 1.3q-2.5-1.1-3.7-3.5l1-1.2c.3-.5-1-3.2-1.4-3.3z"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6m-3-3v6"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+</svg>
+<main class="store">
+<header>
+<button class="icon hamburger" aria-label="Menu" data-open="info"><svg><use href="#menu"/></svg></button>
+<div class="signature" role="img" aria-label="Hlou Lawahedh, pâtisserie fine"></div>
+<button class="icon cart" data-open="basket" aria-label="Mon panier"><svg><use href="#bag"/></svg><span id="count" hidden></span></button>
+</header>
+<nav aria-label="Boutique">
+<button data-open="shop" aria-current="page"><svg><use href="#layers"/></svg>Boutique</button>
+<button data-open="boxes"><svg><use href="#present"/></svg>Coffrets</button>
+<button data-open="event"><svg><use href="#cake"/></svg>Événements</button>
+</nav>
+<section class="heading" aria-live="polite">
+<p class="eyebrow">Pâtisserie fine · Béni Khalled</p>
+<h1><span id="name">Baklawa</span> <em id="accent">Bourgeois</em></h1>
+<p id="desc"></p>
+</section>
+<section class="stage" aria-label="Galerie des produits">
+<button id="photo" data-open="detail" aria-label="Agrandir la photo">
+<span class="art" data-p="0"></span><span class="spark"></span>
+</button>
+<div class="controls">
+<button class="icon" id="prev" aria-label="Création précédente"><svg><use href="#left"/></svg></button>
+<button class="focus" data-open="detail"><span class="dial"></span><span><svg><use href="#zoom"/></svg>Voir en détail</span></button>
+<button class="icon" id="next" aria-label="Création suivante"><svg><use href="#left"/></svg></button>
+</div>
+</section>
+<section class="choices" aria-label="Choisir une création">
+<div id="thumbs"></div>
+<button class="primary" data-open="builder"><svg><use href="#present"/></svg>Composer mon coffret</button>
+</section>
+</main>
+<section class="collection" id="boutique" aria-labelledby="shopTitle">
+<div class="section-head"><div><p class="eyebrow">La collection</p><h2 id="shopTitle" tabindex="-1">Nos créations</h2></div>
+<button class="pill openCart" data-open="basket"><svg><use href="#bag"/></svg>Panier <span id="qty">0</span></button></div>
+<div class="filters">
+<label class="search"><svg><use href="#zoom"/></svg><input id="search" type="search" aria-label="Rechercher une création" placeholder="Rechercher une douceur…"></label>
+<div id="tags" role="group" aria-label="Filtrer par catégorie"></div></div>
+<div id="list"></div>
+<div id="empty" hidden><p>Aucune création ne correspond à votre recherche.</p><button class="pill" id="reset">Réinitialiser</button></div>
+<p class="hint legal">Visuels illustratifs. La maison confirme les compositions, les formats et les tarifs sur WhatsApp.</p>
+</section>
+<section class="occasion">
+<div class="art" data-p="2" role="img" aria-label="Assortiment fleuri"></div>
+<div><p class="eyebrow">Mariages · Fiançailles · Naissances</p><h2>Vos moments<br><em>de fête</em></h2>
+<p>Une date, un nombre d’invités, une envie particulière ? Préparez votre demande avec la maison.</p>
+<button class="primary" data-open="event"><svg><use href="#wa"/></svg>Demander un devis</button></div>
+</section>
+<footer id="maison">
+<div><p class="eyebrow">Notre histoire</p>
+<blockquote lang="ar" dir="rtl">« بديت بالبقلاوة في داري »</blockquote>
+<p>Madame Lawahedh a commencé chez elle, avec la baklawa. Aujourd’hui, ses créations accompagnent les fêtes de famille à Béni Khalled.</p></div>
+<div><p class="eyebrow">Retrouvez-nous</p>
+<p>En face de Monoprix<br>Béni Khalled, Tunisie</p>
+<a href="https://www.google.com/maps/search/?api=1&amp;query=Patisserie+Lawahedh+Beni+Khalled+Tunisie" target="_blank" rel="noopener noreferrer">Voir sur Google Maps</a>
+</div><div><p class="eyebrow">La maison</p>
+<a href="tel:+21622634998">+216 22 634 998</a>
+<a href="https://www.instagram.com/hloulawahedh/" target="_blank" rel="noopener noreferrer">Instagram</a>
+<button data-open="home">Retour en haut</button></div>
+</footer>
+<div id="notice" role="status" hidden><span></span><button data-open="basket">Voir le panier</button></div>
+<dialog id="panel" aria-labelledby="panelTitle">
+<div class="sheet">
+<div class="top"><h2 id="panelTitle"></h2><button class="icon" data-close aria-label="Fermer"><svg><use href="#close"/></svg></button></div>
+<section id="info" hidden>
+<p class="eyebrow">Béni Khalled · Tunisie</p>
+<p>Retrouvez Hlou Lawahedh en face de Monoprix, à Béni Khalled.</p>
+<div class="links">
+<button data-open="shop">Boutique</button><button data-open="builder">Composer mon coffret</button><button data-open="about">Notre histoire et accès</button>
+<button data-open="event">Demander un devis événementiel</button>
+<a href="tel:+21622634998">Appeler le +216 22 634 998</a>
+<a href="https://www.instagram.com/hloulawahedh/" target="_blank" rel="noopener noreferrer">Instagram · @hloulawahedh</a>
+</div>
+</section>
+<section id="detail" hidden>
+<div class="art" id="large"></div>
+<p id="description"></p>
+<p class="hint">Visuel illustratif. Vérifiez la composition et les allergènes auprès de la pâtisserie.</p>
+<button class="primary" id="add">Ajouter à ma sélection</button>
+</section>
+<section id="boxes" hidden>
+<div id="giftCards"></div>
+<p>Choisissez un assortiment ou composez votre propre sélection.</p>
+<button class="primary" data-open="builder">Composer mon coffret</button>
+</section>
+<section id="builder" hidden>
+<p class="hint">Choisissez le nombre de pièces souhaité. La maison confirmera le format et le prix.</p>
+<div id="sizes" role="group" aria-label="Taille du coffret"></div>
+<div id="tray"></div>
+<div class="totals"><span id="filled" aria-live="polite"></span><button id="mix" class="link">Assortir le reste</button></div>
+<div id="palette"></div>
+<div class="totals"><button class="link" id="undo">Annuler le dernier ajout</button><button class="link" id="restart">Recommencer</button></div>
+<button class="primary" id="saveBox" disabled>Ajouter au panier</button>
+</section>
+<section id="basket" hidden>
+<p>Choisissez les quantités souhaitées. La pâtisserie vous confirmera le tarif sur WhatsApp.</p>
+<div id="customBox" hidden><strong id="boxTitle"></strong><p id="breakdown"></p>
+<div class="totals"><button class="link" data-open="builder">Modifier le coffret</button><button class="link" id="deleteBox">Retirer le coffret</button></div></div>
+<div id="items"></div>
+<div id="emptyBasket" hidden><p>Votre panier est vide.</p><button class="pill" data-open="shop">Découvrir la boutique</button></div>
+<div class="totals"><span id="total" aria-live="polite"></span><button class="link" id="clear">Vider le panier</button></div>
+<button id="continue" class="primary" data-open="order" disabled>Continuer</button><button data-open="shop" class="link again">Ajouter des créations</button>
+</section>
+<section id="formStep" hidden>
+<form id="details">
+<p id="summary"></p>
+<fieldset id="occasionFields" hidden disabled>
+<label>Occasion<select name="occasion"></select></label>
+<label>Nombre de personnes<input type="number" inputmode="numeric" name="guests" min="1" max="9999" required></label>
+<label>Budget en DT (facultatif)<input name="budget" type="number" min="1" max="9999999" placeholder="Budget total" inputmode="numeric"></label>
+<label>Lieu de réception (facultatif)<input name="place" maxlength="80"></label>
+</fieldset>
+<label>Votre nom<input name="name" autocomplete="name" maxlength="60" required placeholder="Prénom et nom"></label>
+<label>Date souhaitée (facultatif)<input type="date" name="date"></label>
+<label>Mode souhaité<select name="fulfilment"><option value="retrait">Retrait à Béni Khalled</option><option value="livraison">Livraison, si possible</option></select></label>
+<label id="cityLabel" hidden>Ville de livraison<input name="city" maxlength="80" disabled required></label>
+<label>Précisions (facultatif)<textarea name="note" maxlength="350" placeholder="Présentation, retrait, allergies…"></textarea></label>
+<p id="error" role="alert"></p>
+<button class="primary">Vérifier le message</button>
+<button class="link" type="button" data-open="basket" id="editBasket">Modifier ma sélection</button>
+</form>
+</section>
+<section id="review" hidden>
+<p>Pour Hlou Lawahedh · +216 22 634 998</p>
+<div id="message"></div>
+<p>Appuyez sur <strong>Envoyer</strong> dans WhatsApp. Votre demande sera confirmée directement par la pâtisserie.</p>
+<a class="primary" id="send" target="_blank" rel="noopener noreferrer"><svg><use href="#wa"/></svg>Ouvrir WhatsApp</a>
+<div class="totals"><button id="edit" class="link">Modifier</button><button id="copy" class="link" aria-live="polite">Copier le message</button></div>
+</section>
+</div>
+</dialog>
+</body>
+</html>
