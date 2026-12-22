@@ -1,3 +1,4 @@
+import {showcase,setupGallery,setZoom,enter} from './motion.js';
 import {matches,validBox,boxLines} from './catalog.js';
 import {setupBuilder} from './builder.js';
 import {products, events, productName, safeCart, emptyCart, draft, whatsapp, tunisToday} from './order.js';
@@ -30,6 +31,7 @@ for (const i of [2,3]) {
 }
 events.forEach(e => form.elements.occasion.add(new Option(e,e)));
 function select(index) {
+  const direction = index < selected ? -1 : 1;
   selected = (index + thumbs.length) % thumbs.length;
   const p = products[selected];
   $('name').textContent = p.title;
@@ -37,10 +39,8 @@ function select(index) {
   $('desc').textContent = p.text;
   $('photo').setAttribute('aria-label','Voir '+productName(p)+' en détail');
   const frame = $('photo').firstElementChild;
-  frame.dataset.p = selected;
+  showcase(frame,selected,direction);
   thumbs.forEach((b,i) => b.setAttribute('aria-pressed', i === selected));
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    frame.animate([{opacity:.36},{opacity:1}],{duration:420});
 }
 $('prev').onclick = () => select(selected-1);
 $('next').onclick = () => select(selected+1);
@@ -74,6 +74,7 @@ function persist() {
   $('customBox').hidden=!box;
   if(box) {
     $('boxTitle').textContent='Coffret personnalisé · '+box.size+' pièces';
+    $('wrap').textContent=box.ribbon?'Ruban souhaité · '+box.ribbon:'';
     $('breakdown').textContent=boxLines(box).join(' · ');
   }
   let total = box?1:0;
@@ -117,6 +118,7 @@ function openPanel(view, productId=selected) {
   }
   if (view === 'builder') buildBox(box);
   if (view === 'detail') {
+    setZoom(false);
     detailId=productId;
     $('large').dataset.p = detailId;
     $('description').textContent = products[detailId].text;
@@ -131,6 +133,7 @@ function openPanel(view, productId=selected) {
     $('editBasket').hidden = eventMode;
     $('summary').textContent = eventMode ? 'Préparez votre demande de devis sur WhatsApp.' : products.map((p,i) => cart[i] ? cart[i]+' × '+productName(p) : '').filter(Boolean).join('\n');
     if(box && !eventMode) $('summary').textContent+='\nCoffret de '+box.size+' pièces · '+boxLines(box).join(', ');
+    if(box?.ribbon && !eventMode) $('summary').textContent+='\nRuban souhaité · '+box.ribbon;
     updateCity();
     form.elements.date.min = tunisToday();
     $('error').textContent='';
@@ -205,6 +208,7 @@ const cards=products.map((p,i)=>{
     persist();
     $('notice').querySelector('span').textContent=cart[i]+' × '+productName(p);
     $('notice').hidden=false;
+    enter($('notice'),12);
     clearTimeout(noticeTimer);
     noticeTimer=setTimeout(()=>{$('notice').hidden=true},3500);
   };
@@ -219,6 +223,7 @@ function filterList(){
 }
 $('reset').onclick=()=>{tag='';$('search').value='';filterList()};
 $('search').oninput=filterList;
+setupGallery(cards);
 filterList();
 select(0);
 persist();

@@ -15,10 +15,11 @@ export function matches(p, term, category) {
   const text = fold([productName(p),p.unit,...p.tags,p.text].join(' '));
   return (!category || p.tags.includes(category)) && fold(term).split(/\s+/).every(t => text.includes(t));
 }
+export const ribbons = ['Champagne','Rose','Prune'];
 export const sizes = [6,12,24];
 export const singles = products.flatMap((p,i) => p.unit === 'pièce' ? [i] : []);
 export function validBox(b) {
-  return sizes.includes(b?.size) && Array.isArray(b.pieces) && b.pieces.length === b.size &&
+  return sizes.includes(b?.size) && (b.ribbon === undefined || ribbons.includes(b.ribbon)) && Array.isArray(b.pieces) && b.pieces.length === b.size &&
     b.pieces.every(i=>singles.includes(i));
 }
 export function boxLines(box) {

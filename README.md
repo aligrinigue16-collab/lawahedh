@@ -12,11 +12,11 @@ Node.js 22 ou supérieur suffit. Le site utilise des modules JavaScript natifs, 
 
 ## Parcours
 
-- La vitrine présente quatre créations. La boutique propose huit fiches, une recherche sans distinction d’accents et des filtres par catégorie.
-- Un panier accepte plusieurs lignes et un coffret personnalisé modifiable. Seules les pâtisseries individuelles entrent dans le coffret. Le client choisit les pièces ou complète automatiquement les emplacements libres.
+- La vitrine animée présente quatre créations. Un appui sur la photo en détail permet de zoomer et de parcourir l’image au doigt. Les transitions respectent les préférences de réduction des animations. La boutique propose huit fiches, une recherche sans distinction d’accents et des filtres par catégorie.
+- Un panier accepte plusieurs lignes et un coffret personnalisé modifiable. Seules les pâtisseries individuelles entrent dans le coffret. Le client choisit les pièces ou complète automatiquement les emplacements libres. Il peut souhaiter un ruban champagne, rose ou prune, sous réserve de disponibilité. Un second appui sur la couleur annule cette préférence.
 - La demande événementielle est indépendante du panier. Elle précise notamment l’occasion, le nombre de personnes, le budget, le lieu et la date.
 - Le client choisit un retrait ou demande une livraison, vérifie son texte et ouvre WhatsApp. Il doit appuyer sur Envoyer. La pâtisserie confirme ensuite les prix, les disponibilités et les modalités.
-- Le navigateur stocke seulement les quantités et la composition du coffret dans localStorage. Les formulaires restent en mémoire pendant la visite. Le lien WhatsApp contient les renseignements saisis et les transmet à WhatsApp quand le client l’ouvre. Aucun paiement, enregistrement de commande en base de données ou envoi automatique.
+- Le navigateur stocke seulement les quantités, la composition du coffret et la préférence de ruban dans localStorage. Les formulaires restent en mémoire pendant la visite. Le lien WhatsApp contient les renseignements saisis et les transmet à WhatsApp quand le client l’ouvre. Aucun paiement, enregistrement de commande en base de données ou envoi automatique.
 
 ## Configuration et vérifications avant lancement commercial
 

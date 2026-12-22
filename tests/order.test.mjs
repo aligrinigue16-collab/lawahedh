@@ -53,3 +53,14 @@ test('Filter respects accents, format, category and multiple terms',()=>{
   assert.ok(matches(products[0],'pistache piece',''));
   assert.equal(matches(products[1],'perle','Pignons'),false);
 });
+test('Ribbon requests persist in orders only, and old boxes still work',()=>{
+  const box={size:6,pieces:[0,0,4,5,6,7]};
+  assert.doesNotMatch(draft([],order,false,'2029-01-01',box),/Ruban/);
+  for (const ribbon of ['Champagne','Rose','Prune']) {
+    const wrapped = {...box,ribbon};
+    const message = draft([],order,false,'2029-01-01',wrapped);
+    assert.ok(message.includes('Ruban souhaité : '+ribbon));
+    assert.doesNotMatch(draft([],{...order,occasion:'Mariage',guests:'24'},true,'2029-01-01',wrapped),/Ruban/);
+  }
+  assert.equal(validBox({...box,ribbon:'unlisted'}),false);
+});

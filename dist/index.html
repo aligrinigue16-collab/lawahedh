@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hlou Lawahedh · Pâtisserie fine à Béni Khalled</title>
 <meta name="description" content="Découvrez les pâtisseries de Hlou Lawahedh. Composez votre coffret ou préparez une demande pour votre événement sur WhatsApp.">
-<meta name="theme-color" content="#001610">
+<meta name="theme-color" content="#180c17">
 <meta name="referrer" content="no-referrer">
-<link rel="icon" href="./assets/flower.svg">
+<link rel="icon" href="./flower.svg">
 <link rel="preload" as="image" href="./assets/collection.webp">
 <link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./boutique.css">
 <script type="module" src="./app.js"></script>
 </head>
 <body>
@@ -27,7 +28,13 @@
 <main class="store">
 <header>
 <button class="icon hamburger" aria-label="Menu" data-open="info"><svg><use href="#menu"/></svg></button>
-<div class="signature" role="img" aria-label="Hlou Lawahedh, pâtisserie fine"></div>
+<svg class="signature" viewBox="100 0 1800 780" role="img" aria-label="Hlou Lawahedh, pâtisserie fine">
+<defs>
+<mask id="ink" maskUnits="userSpaceOnUse" x="0" y="0" width="1983" height="793" style="mask-type:luminance">
+<image href="./assets/signature.webp" width="1983" height="793"/>
+</mask>
+<linearGradient id="foil" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#ffca76"/><stop offset=".42" stop-color="#fff3c9"/><stop offset=".7" stop-color="#ffc16b"/><stop offset="1" stop-color="#fff3c9"/></linearGradient>
+</defs><rect width="1983" height="793" fill="url(#foil)" mask="url(#ink)"/></svg>
 <button class="icon cart" data-open="basket" aria-label="Mon panier"><svg><use href="#bag"/></svg><span id="count" hidden></span></button>
 </header>
 <nav aria-label="Boutique">
@@ -42,11 +49,21 @@
 </section>
 <section class="stage" aria-label="Galerie des produits">
 <button id="photo" data-open="detail" aria-label="Agrandir la photo">
-<span class="art" data-p="0"></span><span class="spark"></span>
+<span class="art" data-p="0"></span><svg class="halo" aria-hidden="true" viewBox="0 0 500 500">
+<defs>
+<linearGradient id="arc" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#ffe9af" stop-opacity=".35"/><stop offset=".3" stop-color="#ffe9af"/><stop offset=".78" stop-color="#ffc696" stop-opacity=".1"/><stop offset="1" stop-color="#fff4d4"/></linearGradient>
+<radialGradient id="bead"><stop stop-color="#fff"/><stop offset=".18" stop-color="#ffe2a7"/><stop offset="1" stop-color="#f69160" stop-opacity="0"/></radialGradient>
+</defs>
+<g transform="rotate(-18 250 250)">
+<path d="M8 250 A242 105 0 0 1 156 153 M359 156 A242 105 0 0 1 492 250 A242 105 0 0 1 8 250" stroke="url(#arc)" stroke-width="1.1"/>
+<path class="trail" d="M492 250 A242 105 0 0 1 8 250" stroke="#ffdfaa" pathLength="100"/>
+<g class="comet"><circle r="17" fill="url(#bead)"/><path d="M0 -12 Q1 0 13 0 Q1 1 0 12 Q-1 1 -13 0 Q-1 -1 0 -12" fill="#fff5da"/></g>
+</g></svg>
+<span class="dust" aria-hidden="true"></span>
 </button>
 <div class="controls">
 <button class="icon" id="prev" aria-label="Création précédente"><svg><use href="#left"/></svg></button>
-<button class="focus" data-open="detail"><span class="dial"></span><span><svg><use href="#zoom"/></svg>Voir en détail</span></button>
+<button class="focus" data-open="detail"><span><svg><use href="#zoom"/></svg>Voir en détail</span></button>
 <button class="icon" id="next" aria-label="Création suivante"><svg><use href="#left"/></svg></button>
 </div>
 </section>
@@ -98,7 +115,7 @@
 </div>
 </section>
 <section id="detail" hidden>
-<div class="art" id="large"></div>
+<button id="loupe" aria-pressed="false" aria-label="Agrandir le produit"><span class="art" id="large"></span><span class="zoomLabel"><svg><use href="#zoom"/></svg><span>Zoom ×2</span></span></button>
 <p id="description"></p>
 <p class="hint">Visuel illustratif. Vérifiez la composition et les allergènes auprès de la pâtisserie.</p>
 <button class="primary" id="add">Ajouter à ma sélection</button>
@@ -111,15 +128,17 @@
 <section id="builder" hidden>
 <p class="hint">Choisissez le nombre de pièces souhaité. La maison confirmera le format et le prix.</p>
 <div id="sizes" role="group" aria-label="Taille du coffret"></div>
-<div id="tray"></div>
+<div id="gift"><div id="tray"></div><div id="lid" aria-hidden="true"><span class="seal"></span></div></div>
+<div class="meter" aria-hidden="true"><div></div></div>
 <div class="totals"><span id="filled" aria-live="polite"></span><button id="mix" class="link">Assortir le reste</button></div>
 <div id="palette"></div>
 <div class="totals"><button class="link" id="undo">Annuler le dernier ajout</button><button class="link" id="restart">Recommencer</button></div>
+<div class="ribbons" role="group" aria-label="Couleur du ruban souhaitée"><span>Ruban souhaité</span><div id="ribbonOptions"></div></div>
 <button class="primary" id="saveBox" disabled>Ajouter au panier</button>
 </section>
 <section id="basket" hidden>
 <p>Choisissez les quantités souhaitées. La pâtisserie vous confirmera le tarif sur WhatsApp.</p>
-<div id="customBox" hidden><strong id="boxTitle"></strong><p id="breakdown"></p>
+<div id="customBox" hidden><strong id="boxTitle"></strong><p id="breakdown"></p><small id="wrap"></small>
 <div class="totals"><button class="link" data-open="builder">Modifier le coffret</button><button class="link" id="deleteBox">Retirer le coffret</button></div></div>
 <div id="items"></div>
 <div id="emptyBasket" hidden><p>Votre panier est vide.</p><button class="pill" data-open="shop">Découvrir la boutique</button></div>

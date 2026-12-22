@@ -24,6 +24,7 @@ export function draft(cart, form, eventMode, today = tunisToday(), box = null) {
     if (form.place?.trim()) lines.push('Lieu : '+form.place.trim().slice(0,80));
   } else {
     if (box) items.push('• Coffret personnalisé ('+box.size+' pièces) : '+boxLines(box).join(', '));
+    if (box?.ribbon) items.push('  Ruban souhaité : '+box.ribbon);
     if (!items.length) throw Error('Ajoutez au moins une création.');
     lines.push('Je souhaite commander les articles suivants.', ...items);
   }
