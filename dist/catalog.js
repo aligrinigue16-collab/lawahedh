@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 // The first four IDs retain their original order for returning customers.
 export const products = [
   {title:'Baklawa',accent:'Bourgeois',unit:'pièce',tags:['Pistache','Fruits secs'],text:'Des éclats de pistache et des couches de fruits secs sous un fin feuilletage doré.'},
@@ -12,14 +13,16 @@ export const products = [
 export const productName = p => p.title + ' ' + p.accent;
 export const fold = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 export function matches(p, term, category) {
-  const text = fold([productName(p),p.unit,...p.tags,p.text].join(' '));
+  const arabicNames=['بقلاوة بورجوا','لؤلؤة الفستق','طبق مزهر','علبة سيغنتشر','كرة الصنوبر','لؤلؤة البندق','تينة','ليمونة'];
+  const text = fold([productName(p),arabicNames[products.indexOf(p)],p.unit,...p.tags,p.text,tr(p.text)].join(' '));
   return (!category || p.tags.includes(category)) && fold(term).split(/\s+/).every(t => text.includes(t));
 }
 export const ribbons = ['Champagne','Rose','Prune'];
 export const sizes = [6,12,24];
 export const singles = products.flatMap((p,i) => p.unit === 'pièce' ? [i] : []);
 export function validBox(b) {
-  return sizes.includes(b?.size) && (b.ribbon === undefined || ribbons.includes(b.ribbon)) && Array.isArray(b.pieces) && b.pieces.length === b.size &&
+  return sizes.includes(b?.size) && (b.card===undefined || (typeof b.card==='string' && b.card.length<=120)) &&
+     (b.ribbon === undefined || ribbons.includes(b.ribbon)) && Array.isArray(b.pieces) && b.pieces.length === b.size &&
     b.pieces.every(i=>singles.includes(i));
 }
 export function boxLines(box) {

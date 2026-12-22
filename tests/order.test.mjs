@@ -64,3 +64,37 @@ test('Ribbon requests persist in orders only, and old boxes still work',()=>{
   }
   assert.equal(validBox({...box,ribbon:'unlisted'}),false);
 });
+test('A personal card survives transfer and is excluded from unrelated events',()=>{
+  const box={size:6,pieces:[7,6,1,0,5,4],card:'مبروك يا آية ♥ & #1',ribbon:'Rose'};
+  const url=new URL(whatsapp(draft([],order,false,'2029-01-01',box)));
+  assert.ok(url.searchParams.get('text').includes(box.card));
+  assert.ok(!draft([],{...order,guests:'2',occasion:'Mariage'},true,'2029-01-01',box).includes(box.card));
+  for(const card of [42,'a'.repeat(121),{}])assert.equal(validBox({...box,card}),false);
+});
+test('Event presentation and color requests are separate from shopping orders',()=>{
+  const f={...order,occasion:'Mariage',guests:'45',format:'Coffrets pour les invités',style:'Rose et or'};
+  const msg=draft([],f,true,'2029-01-01');
+  assert.ok(msg.includes(f.format)&&msg.includes(f.style));
+  assert.throws(()=>draft([],{...f,format:'invalid'},true,'2029-01-01'));
+  assert.doesNotMatch(draft([1],f,false,'2029-01-01'),/invités|Rose et or/);
+});
+test('Ordering supports all box sizes and Arabic searches',()=>{
+  assert.ok(matches(products[0],'بقلاوة',''));
+  assert.ok(matches(products[1],'الفستق',''));
+  for(const size of [6,12,24]){
+    const text=draft([],order,false,'2029-01-01',{size,pieces:Array(size).fill(6)});
+    assert.ok(text.includes(size+' × Figue Fondante'));
+  }
+});
+import {pastryMesh} from '../dist/model.js';
+test('Baklawa mesh has four independently movable solids and valid texture coordinates',()=>{
+  const {verts,indices}=pastryMesh(), ids=new Set();
+  assert.equal(verts.length%10,0);
+  assert.ok(indices.length>0 && indices.every(i=>i<verts.length/10));
+  assert.ok(verts.every(Number.isFinite));
+  for(let i=0;i<verts.length;i+=10){
+    ids.add(verts[i+9]);
+    assert.ok(verts[i+6]>0&&verts[i+6]<1&&verts[i+7]>0&&verts[i+7]<1);
+  }
+  assert.deepEqual([...ids],[0,1,2,3]);
+});

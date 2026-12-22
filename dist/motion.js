@@ -1,3 +1,4 @@
+import {tr} from './language.js';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const $ = id => document.getElementById(id);
 const ease = 'cubic-bezier(.18,.8,.22,1)';
@@ -48,7 +49,7 @@ export function setupGallery(cards) {
     const reveal = new IntersectionObserver(entries=>{
       let delay=0;
       for(const e of entries) if(e.isIntersecting) {
-        enter(e.target,26,delay);
+        enter(e.target,e.target.matches('article')?0:26,delay);
         delay+=55;
         reveal.unobserve(e.target);
       }
@@ -73,6 +74,6 @@ export function setupGallery(cards) {
 }
 export function setZoom(on) {
   $('loupe').setAttribute('aria-pressed',String(on));
-  $('loupe').setAttribute('aria-label',on?'Réduire le produit':'Agrandir le produit');
-  $('loupe').querySelector('.zoomLabel span').textContent=on?'Réduire':'Zoom ×2';
+  $('loupe').setAttribute('aria-label',tr(on?'Réduire le produit':'Agrandir le produit'));
+  $('loupe').querySelector('.zoomLabel span').textContent=tr(on?'Réduire':'Zoom ×2');
 }
