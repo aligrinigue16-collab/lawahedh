@@ -12,10 +12,13 @@
 <link rel="stylesheet" href="./style.css">
 <link rel="stylesheet" href="./boutique.css">
 <link rel="stylesheet" href="./atelier.css">
+<link rel="stylesheet" href="./story.css">
 <script type="module" src="./app.js"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="insta" viewBox="0 0 24 24"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></symbol>
 <symbol id="menu" viewBox="0 0 24 24"><path d="M2 9h20M2 15h20"/></symbol>
 <symbol id="bag" viewBox="0 0 24 24"><path d="M4 7h16l1.5 15h-19zM8 9V6a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
@@ -44,6 +47,7 @@
 <button data-open="shop" aria-current="page"><svg><use href="#layers"/></svg>Boutique</button>
 <button data-open="boxes"><svg><use href="#present"/></svg>Coffrets</button>
 <button data-open="event"><svg><use href="#cake"/></svg>Événements</button>
+<button data-open="about"><svg><use href="#book"/></svg>Histoire</button>
 </nav>
 <section class="heading" aria-live="polite">
 <p class="eyebrow">Béni Khalled · Tunisie</p>
@@ -87,13 +91,66 @@
 <div id="empty" hidden><p>Aucune création ne correspond à votre recherche.</p><button class="pill" id="reset">Réinitialiser</button></div>
 <p class="hint legal">Visuels illustratifs. La maison confirme les compositions, les formats et les tarifs sur WhatsApp.</p>
 </section>
-<section class="story" id="histoire">
-<div class="storyArt" aria-hidden="true"><div class="art" data-p="0"></div></div>
-<div><p class="eyebrow">La maison · Béni Khalled</p>
-<blockquote lang="ar" dir="rtl">« بديت بالبقلاوة في داري »</blockquote>
-<h2>Tout a commencé <em>dans ma cuisine.</em></h2>
-<p>La première création de Madame Lawahedh, c’était la baklawa, préparée chez elle. Aujourd’hui, ses douceurs accompagnent les fêtes de famille à Béni Khalled.</p>
-<a href="https://www.instagram.com/hloulawahedh/" target="_blank" rel="noopener noreferrer">Les créations sur Instagram</a></div></section>
+<section class="story" id="histoire" aria-label="L’histoire de Madame Lawahedh" tabindex="-1">
+  <p class="eyebrow">La maison · Béni Khalled</p>
+  <div class="album">
+    <figure>
+      <img src="./assets/lawahedh.webp" alt="Madame Lawahedh, souriante, en blanc" width="600" height="800" loading="lazy" draggable="false">
+      <figcaption><blockquote lang="ar-TN" dir="rtl">« بديت بالبقلاوة في داري »</blockquote>Madame Lawahedh</figcaption>
+    </figure>
+    <figure hidden>
+      <img src="./assets/gateau.webp" alt="Le gâteau de Madame Lawahedh avec son sapin et ses petits oursons" width="600" height="800" loading="lazy" draggable="false">
+      <figcaption dir="ltr"><svg><use href="#insta"/></svg> @hloulawahedh</figcaption>
+    </figure>
+    <figure hidden>
+      <img src="./assets/noces.webp" alt="Madame Lawahedh aux côtés de la mariée" width="600" height="800" loading="lazy" draggable="false">
+      <figcaption dir="ltr"><svg><use href="#insta"/></svg> @feirras</figcaption>
+    </figure>
+    <svg class="herb" viewBox="0 0 48 48" aria-hidden="true"><path d="M22 42Q21 29 24 24C3 24 5 9 13 14Q11 6 18 8Q24 1 29 8Q38 6 35 14C44 11 44 24 24 24M13 14L24 24L35 14M18 8Q17 17 24 24Q31 18 29 8M22 36Q27 26 38 28Q32 35 22 36M22 34Q14 34 10 28Q17 28 22 34"/></svg>
+  </div>
+  <div class="chapters" aria-live="polite" aria-atomic="true">
+    <article>
+      <h2>La première <em>baklawa</em></h2>
+      <p>Avant les grands plateaux de mariage, il y avait un plat de baklawa, dans la cuisine de Madame Lawahedh. C’est chez elle, à Béni Khalled, que l’histoire a commencé.</p>
+    </article>
+    <article hidden>
+      <h2>Une maison <em>en sucre</em></h2>
+      <p>Un sapin, une couronne à la porte, un ourson avec son nœud papillon… Quand Madame Lawahedh prépare un gâteau de fête, il y a toute une histoire à découvrir avant la première part.</p>
+    </article>
+    <article hidden>
+      <h2>Auprès de <em>la mariée</em></h2>
+      <p>Le jour du mariage, on retrouve Madame Lawahedh aux côtés de la mariée. La baklawa qui a vu le jour dans sa cuisine se partage désormais entre deux familles.</p>
+    </article>
+  </div>
+  <div class="turnPages">
+    <button aria-label="Chapitre précédent"><svg><use href="#left"/></svg></button>
+    <div role="group" aria-label="Chapitres">
+      <button aria-label="Les débuts" aria-pressed="true">01</button>
+      <button aria-label="Les gâteaux de fête" aria-pressed="false">02</button>
+      <button aria-label="Les mariages" aria-pressed="false">03</button>
+    </div>
+    <button aria-label="Chapitre suivant"><svg><use href="#left"/></svg></button>
+  </div>
+</section>
+<section class="messages" id="instagram" aria-labelledby="messagesTitle">
+  <p class="eyebrow"><svg><use href="#insta"/></svg> Instagram</p>
+  <h2 id="messagesTitle">Vos mots <em>pour Madame Lawahedh</em></h2>
+  <div class="letters">
+    <figure>
+      <blockquote dir="rtl" lang="ar-TN">بارشا بنة و بارشا فنانة ربي يباركلك في صحتك نحبك بارشا ❤️</blockquote>
+      <figcaption><a dir="ltr" href="https://www.instagram.com/ranyatoumi_official/" target="_blank" rel="noopener noreferrer">@ranyatoumi_official</a></figcaption>
+    </figure>
+    <figure>
+      <blockquote dir="rtl" lang="ar-TN">محلاك ❤️ نحبك برشا</blockquote>
+      <figcaption><a dir="ltr" href="https://www.instagram.com/rabaa_essefi_officiel_/" target="_blank" rel="noopener noreferrer">@rabaa_essefi_officiel_</a></figcaption>
+    </figure>
+    <figure>
+      <blockquote dir="rtl" lang="ar-TN">محلاها ❤️ و محلى كلامها ❤️❤️</blockquote>
+      <figcaption><a dir="ltr" href="https://www.instagram.com/insta_aroussa/" target="_blank" rel="noopener noreferrer">@insta_aroussa</a></figcaption>
+    </figure>
+  </div>
+  <a href="https://www.instagram.com/hloulawahedh/" target="_blank" rel="noopener noreferrer">Les créations sur Instagram</a>
+</section>
 <section class="occasion">
 <div class="art" data-p="2" role="img" aria-label="Assortiment fleuri"></div>
 <div><p class="eyebrow">Mariages · Fiançailles · Naissances</p><h2>Vos moments<br><em>de fête</em></h2>

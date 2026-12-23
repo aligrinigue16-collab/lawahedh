@@ -119,25 +119,7 @@ dialog[open] #builder:not([hidden]) #gift:not(.wrapped) #lid{animation:liftLid .
 .love svg{width:20px}
 .love[aria-pressed=true] svg{fill:#ff8b9f;stroke:#ff8b9f;animation:stamp .35s}
 .flying{position:fixed;width:64px;z-index:5;border-radius:50%;pointer-events:none}
-.story{border-top:var(--hair);width:min(86%,1260px);margin:auto;padding-block:6vw;display:flex;align-items:center;justify-content:space-between}
-.storyArt{width:44%;position:relative;aspect-ratio:1;overflow:hidden;border-radius:50% 50% 6px 6px;border:1px solid #b794686e;background:#281124}
-.storyArt .art{width:100%;scale:1.15}
-.storyArt:after{content:"";position:absolute;inset:12px;border:1px solid #ffdfa870;border-radius:inherit}
-.story.visible .art{animation:focusStory 3s var(--ease)}
-@keyframes focusStory{from{scale:1.4}}
-.story>div+div{width:48%;max-width:520px}
-.story.visible>div+div{animation:arrive .9s var(--ease)}
-.story h2{font:normal clamp(2rem,4vw,4.5rem)/1.15 Air,sans-serif;letter-spacing:-.06em;color:var(--milk)}
-.story h2 em{font:italic 1.13em/1 Silk,serif;color:var(--gold);display:block;letter-spacing:-.02em}
-.story blockquote{font-size:clamp(1.2rem,2.2vw,2rem);color:#f2c098}
-.story a{display:inline-block;color:var(--gold);padding:12px 0;border-bottom:var(--hair)}
 .footerMark{width:min(220px,65vw);height:auto;stroke:none}
-@media(max-width:740px){
- .story{display:block;padding-block:42px;width:90%}
- .storyArt{width:86%;margin:auto}
- .story>div+div{width:100%;margin:28px auto 0;text-align:center}
- .story blockquote{text-align:center}
-}
 
 .utilities{display:flex;align-items:center;gap:4px}
 #language{display:grid;place-items:center;min-width:42px;height:42px;color:var(--gold);font:1rem Arial,sans-serif}
@@ -151,17 +133,16 @@ dialog[open] #builder:not([hidden]) #gift:not(.wrapped) #lid{animation:liftLid .
  .utilities{gap:0}
  .utilities .icon,#language{width:38px;min-width:38px}
 }
-html[lang="ar"] :is(.eyebrow,.section-head h2,.story h2,.story h2 em,.occasion h2,.occasion h2 em,.primary,h2,#cardText,#cardPreview){
+html[lang="ar"] :is(.eyebrow,.section-head h2,.occasion h2,.occasion h2 em,.primary,h2,#cardText,#cardPreview){
   font-family:Tahoma,Arial,sans-serif;letter-spacing:normal;font-style:normal;line-height:1.36
 }
-html[lang="ar"] :is(.store,header,.controls,.separate,.case,.airborne,.tasting,#turntable,.storyArt,footer a[href^="tel"]){direction:ltr}
+html[lang="ar"] :is(.store,header,.controls,.separate,.case,.airborne,.tasting,#turntable,footer a[href^="tel"]){direction:ltr}
 html[lang="ar"] :is(#desc,nav,#boutique,.story,.occasion,.sheet){direction:rtl}
 html[lang="ar"] :is(#summary,#breakdown,#message,.product,.row>span,#palette button,.tasting button,#giftCards button){unicode-bidi:plaintext}
 html[lang="ar"] #desc{text-align:left}
 html[lang="ar"] :is(h1,.signature,.top h2){direction:ltr}
-html[lang="ar"] .story blockquote{text-align:right}
 html[lang="ar"] .search input{padding-right:20px}
-html[lang="ar"] .story h2,:lang(ar) .occasion h2{font-size:clamp(2rem,4vw,4rem)}
+:lang(ar) .occasion h2{font-size:clamp(2rem,4vw,4rem)}
 html[lang="ar"] .top h2{font-size:1.45rem;unicode-bidi:plaintext}
 html[lang="ar"] .cart{margin-left:auto}
 html[lang="ar"] #cardText,:lang(ar) #cardPreview{font-size:1.05rem}

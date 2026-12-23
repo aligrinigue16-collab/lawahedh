@@ -5,8 +5,20 @@ const phrases = {
   'La collection':'تشكيلتنا','Nos créations':'حلوياتنا','Panier':'السلة','Rechercher une douceur…':'ابحث عن حلويات…',
   'Réinitialiser':'عرض الكل','Aucune création ne correspond à votre recherche.':'لا توجد نتائج مطابقة لبحثك.',
   'Visuels illustratifs. La maison confirme les compositions, les formats et les tarifs sur WhatsApp.':'الصور توضيحية. نؤكّد المكوّنات والأحجام والأسعار عبر واتساب.',
-  'La maison · Béni Khalled':'حلويات لواحظ · بني خلاد','Tout a commencé':'البداية كانت','dans ma cuisine.':'من مطبخي.',
-  'La première création de Madame Lawahedh, c’était la baklawa, préparée chez elle. Aujourd’hui, ses douceurs accompagnent les fêtes de famille à Béni Khalled.':'بدأت مدام لواحظ بصنع البقلاوة في بيتها، واليوم ترافق حلوياتها الأفراح العائلية في بني خلاد.',
+  'Histoire':'حكايتنا','La maison · Béni Khalled':'حلويات لواحظ · بني خلاد',
+  'L’histoire de Madame Lawahedh':'حكاية مدام لواحظ','Madame Lawahedh':'مدام لواحظ',
+  'Madame Lawahedh, souriante, en blanc':'مدام لواحظ تضحك ولابسة بالأبيض',
+  'Le gâteau de Madame Lawahedh avec son sapin et ses petits oursons':'ڨاطو مدام لواحظ مزيّن بشجرة ودباديب صغار',
+  'Madame Lawahedh aux côtés de la mariée':'مدام لواحظ بحذا العروسة',
+  'La première':'أوّل','baklawa':'طبق بقلاوة',
+  'Avant les grands plateaux de mariage, il y avait un plat de baklawa, dans la cuisine de Madame Lawahedh. C’est chez elle, à Béni Khalled, que l’histoire a commencé.':'قبل صواني العرس الكبار، كان فمّا طبق بقلاوة في كوجينة مدام لواحظ. غادي، في دارها في بني خلاد، بدات الحكاية.',
+  'Une maison':'دار','en sucre':'من السكّر',
+  'Un sapin, une couronne à la porte, un ourson avec son nœud papillon… Quand Madame Lawahedh prépare un gâteau de fête, il y a toute une histoire à découvrir avant la première part.':'شجرة، إكليل عالباب ودبدوب صغير لابس پاپيون… كي تحضّر مدام لواحظ ڨاطو للعيد، تلقى حكاية كاملة قبل ما تقصّ أوّل طرف.',
+  'Auprès de':'بحذا','la mariée':'العروسة',
+  'Le jour du mariage, on retrouve Madame Lawahedh aux côtés de la mariée. La baklawa qui a vu le jour dans sa cuisine se partage désormais entre deux familles.':'نهار العرس نلقاو مدام لواحظ بحذا العروسة. والبقلاوة اللي بدات في كوجينتها، اليوم يتقاسموها زوز عايلات في فرحتهم.',
+  'Chapitres':'فصول الحكاية','Chapitre précédent':'الفصل اللي فات','Chapitre suivant':'الفصل الجاي',
+  'Les débuts':'البداية','Les gâteaux de fête':'ڨاطو الأفراح','Les mariages':'الأعراس',
+  'Vos mots':'كلامكم','pour Madame Lawahedh':'لمدام لواحظ',
   'Les créations sur Instagram':'شاهد حلوياتنا على إنستغرام','Mariages · Fiançailles · Naissances':'أعراس · خطوبات · مواليد',
   'Vos moments':'نشارككم','de fête':'أفراحكم','Une date, un nombre d’invités, une envie particulière ? Préparez votre demande avec la maison.':'أخبرونا بتاريخ المناسبة وعدد الضيوف وما ترغبون فيه لنحضّر لكم عرضًا خاصًا.',
   'Demander un devis':'اطلب عرض سعر','Retrouvez-nous':'عنواننا','En face de Monoprix':'مقابل مونوبري','Béni Khalled, Tunisie':'بني خلاد، تونس',
@@ -72,7 +84,7 @@ export function localize(){
     const key=n.data.trim();
     if(key && phrases[key])n.data=n.data.replace(key,phrases[key]);
   }
-  for(const attr of ['aria-label','placeholder']){
+  for(const attr of ['aria-label','alt','placeholder']){
     for(const el of document.querySelectorAll('['+attr+']'))el.setAttribute(attr,tr(el.getAttribute(attr)));
   }
 }

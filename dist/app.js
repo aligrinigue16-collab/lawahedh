@@ -1,3 +1,4 @@
+import {setupStory} from './story.js';
 import {tr,arabic,localize} from './language.js';
 import {setupModel} from './model.js';
 import {intro,fly} from './cinema.js';
@@ -7,6 +8,7 @@ import {setupBuilder} from './builder.js';
 import {products, events, productName, safeCart, emptyCart, draft, whatsapp, tunisToday} from './order.js';
 const $ = id => document.getElementById(id);
 localize();
+setupStory();
 const panel = $('panel');
 const form = $('details');
 const storageKey = 'hlou.cart.v1';
@@ -50,7 +52,7 @@ function select(index) {
 $('prev').onclick = () => select(selected-1);
 $('next').onclick = () => select(selected+1);
 window.addEventListener('keydown', e => {
-  if (panel.open || e.target.matches("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
+  if (e.defaultPrevented || panel.open || e.target.matches("input,textarea,select") || e.altKey || e.ctrlKey || e.metaKey) return;
   if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') select(selected + (e.key === 'ArrowLeft'?-1:1));
 });
 $('photo').onpointerdown = e => {startX = e.clientX; swiped = false};
@@ -123,6 +125,7 @@ function openPanel(view, productId=selected) {
     const target = view==='home'?document.querySelector('main'):$(view==='shop'?'boutique':'histoire');
     target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     if(view==='shop') $('shopTitle').focus({preventScroll:true});
+    if(view==='about') target.focus({preventScroll:true});
     return;
   }
   if (view === 'builder') buildBox(box);
