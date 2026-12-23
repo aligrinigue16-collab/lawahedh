@@ -36,6 +36,6 @@ Les licences des polices DM Sans, Cormorant Garamond et DejaVu Sans sont fournie
 
 ## Histoire
 
-Le lien `#histoire` ouvre les trois chapitres en français ou en tunisien avec `?lang=ar#histoire`. Utiliser les numéros, les flèches du clavier ou un geste horizontal sur la photo. Les trois photos viennent des captures Instagram fournies. Le texte éditorial est distinct de la citation de Madame Lawahedh.
+La rubrique `#histoire` présente l’entretien Instagram de Madame Lawahedh avec Mariage à Tout Prix. Le lecteur se charge à l’approche de la rubrique et un lien direct vers le Reel reste disponible. Accès en tunisien via `?lang=ar#histoire`.
 
 Les commentaires de `#instagram` sont des transcriptions statiques. Chaque identifiant renvoie au profil de la personne. Pour les mettre à jour, modifier les citations et liens dans `dist/index.html`.

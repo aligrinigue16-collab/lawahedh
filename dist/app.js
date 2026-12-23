@@ -1,4 +1,3 @@
-import {setupStory} from './story.js';
 import {tr,arabic,localize} from './language.js';
 import {setupModel} from './model.js';
 import {intro,fly} from './cinema.js';
@@ -8,7 +7,6 @@ import {setupBuilder} from './builder.js';
 import {products, events, productName, safeCart, emptyCart, draft, whatsapp, tunisToday} from './order.js';
 const $ = id => document.getElementById(id);
 localize();
-setupStory();
 const panel = $('panel');
 const form = $('details');
 const storageKey = 'hlou.cart.v1';

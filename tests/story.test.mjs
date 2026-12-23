@@ -5,18 +5,20 @@ globalThis.location={search:'?lang=ar'};
 const {tr}=await import('../dist/language.js');
 const source=readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
 const story=source.split('id="histoire"')[1].split('</section>')[0];
-test('Each story chapter has one accessible photo, button and localized narrative',()=>{
-  const images=[...story.matchAll(/<img[^>]+src="(.+?)" alt="(.+?)"/g)];
-  const chapters=[...story.matchAll(/<article[^>]*>\s*<h2>(.*?) <em>(.*?)<\/em><\/h2>\s*<p>(.*?)<\/p>/g)];
-  assert.equal(chapters.length,3);
-  assert.equal(images.length,chapters.length);
-  assert.equal(story.match(/aria-pressed=/g).length,chapters.length);
-  for(const [,src,alt] of images){
-    const data=readFileSync(new URL('../dist/'+src,import.meta.url));
-    assert.equal(data.toString('ascii',8,12),'WEBP');
-    assert.notEqual(tr(alt),alt);
+test('The interview and the direct link both open the selected Instagram Reel',()=>{
+  const reel='https://www.instagram.com/reel/Dfz2XF9gCfH/';
+  assert.equal(story.match(/<iframe/g)?.length,1);
+  assert.ok(story.includes('src="'+reel+'embed/"'));
+  assert.ok(story.includes('href="'+reel+'"'));
+  assert.match(story, /loading="lazy"/);
+  assert.doesNotMatch(story,/turnPages|chapters/);
+});
+test('The interview has a localized title, credit and viewing link',()=>{
+  const title = story.match(/<iframe title="([^"]+)"/)[1];
+  for (const text of [title,'Madame Lawahedh','se raconte','Entretien avec','Voir sur Instagram']){
+    assert.ok(story.includes(text));
+    assert.match(tr(text),/\p{Script=Arabic}/u);
   }
-  for(const chapter of chapters) for(const text of chapter.slice(1)) assert.notEqual(tr(text),text);
 });
 test('Instagram quotations retain their language and link to the displayed authors',()=>{
   const section=source.split('id="instagram"')[1].split('</section>')[0];
