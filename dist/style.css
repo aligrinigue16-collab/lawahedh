@@ -163,7 +163,9 @@ body{background:#160d16}
 .occasion h2 em{font:italic 1.2em/.95 Silk,Georgia;color:var(--gold)}
 .occasion p:not(.eyebrow){color:#eed8dd;max-width:390px;margin:24px 0}
 .occasion .primary{max-width:320px}
-footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8%;color:#f0dce2}
+footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%;text-align:center;color:#f0dce2}
+footer button{margin-inline:auto;max-width:100%}
+footer .footerMark{display:block;max-width:100%}
 footer a,footer button{display:block;text-decoration:underline;text-underline-offset:4px;padding:8px 0}
 footer a:hover,footer button:hover{color:var(--gold)}
 blockquote{margin:20px 0;text-align:left;color:#fff4db;font-size:clamp(1.45rem,2.1vw,2rem);line-height:1.6}
