@@ -6,7 +6,7 @@ const phrases = {
   'Réinitialiser':'عرض الكل','Aucune création ne correspond à votre recherche.':'لا توجد نتائج مطابقة لبحثك.',
   'Visuels illustratifs. La maison confirme les compositions, les formats et les tarifs sur WhatsApp.':'الصور توضيحية. نؤكّد المكوّنات والأحجام والأسعار عبر واتساب.',
   'Histoire':'حكايتنا','La maison · Béni Khalled':'حلويات لواحظ · بني خلاد',
-  'Madame Lawahedh':'مدام لواحظ','se raconte':'تحكي حكايتها',
+  'Madame Lawahedh':'مدام لواحظ','Voir l’entretien':'تفرّج في الحوار',
   'Entretien avec':'حوار مع','Voir sur Instagram':'تفرّج على إنستغرام',
   'Les débuts de Madame Lawahedh, entretien en tunisien':'مدام لواحظ تحكي على بداياتها بالتونسي',
   'Vos mots':'كلامكم','pour Madame Lawahedh':'لمدام لواحظ',

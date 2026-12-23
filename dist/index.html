@@ -98,20 +98,30 @@
 <button class="primary" data-open="event"><svg><use href="#wa"/></svg>Demander un devis</button></div>
 </section>
 <section class="story" id="histoire" aria-labelledby="storyTitle" tabindex="-1">
-  <div class="introFilm">
+  <a id="interview" href="https://www.instagram.com/reel/Dfz2XF9gCfH/" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog" aria-controls="film">
+    <img class="portrait" src="./assets/lawahedh.webp" width="600" height="800" loading="lazy" alt="">
     <p class="eyebrow">La maison · Béni Khalled</p>
-    <h2 id="storyTitle">Madame Lawahedh <em>se raconte</em></h2>
-    <p class="credit">Entretien avec <bdi dir="ltr">Mariage à Tout Prix</bdi></p>
-  </div>
-  <div class="filmFrame">
-    <iframe title="Les débuts de Madame Lawahedh, entretien en tunisien"
-      src="https://www.instagram.com/reel/Dfz2XF9gCfH/embed/"
-      loading="lazy" scrolling="no" referrerpolicy="no-referrer" allowfullscreen
-      allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
-  </div>
-  <a class="watchReel" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/reel/Dfz2XF9gCfH/">
-    <svg aria-hidden="true"><use href="#insta"/></svg>Voir sur Instagram<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg>
+    <div class="filmCopy">
+      <blockquote lang="ar-TN" dir="rtl">« بديت بالبقلاوة في داري »</blockquote>
+      <h2 id="storyTitle">Madame Lawahedh</h2>
+      <span class="filmPlay"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12Z"/></svg>Voir l’entretien</span>
+    </div>
   </a>
+  <dialog id="film" aria-labelledby="filmTitle">
+    <div class="filmBar">
+      <p id="filmTitle">Entretien avec <bdi dir="ltr">Mariage à Tout Prix</bdi></p>
+      <button class="icon" type="button" aria-label="Fermer" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="filmFrame">
+      <iframe title="Les débuts de Madame Lawahedh, entretien en tunisien"
+        data-src="https://www.instagram.com/reel/Dfz2XF9gCfH/embed/"
+        scrolling="no" referrerpolicy="no-referrer" allowfullscreen
+        allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
+    </div>
+    <a class="watchReel" target="_blank" rel="noopener noreferrer" href="https://www.instagram.com/reel/Dfz2XF9gCfH/">
+      <svg aria-hidden="true"><use href="#insta"/></svg>Voir sur Instagram
+    </a>
+  </dialog>
 </section>
 <section class="messages" id="instagram" aria-labelledby="messagesTitle">
   <p class="eyebrow"><svg><use href="#insta"/></svg> Instagram</p>

@@ -8,14 +8,18 @@ const story=source.split('id="histoire"')[1].split('</section>')[0];
 test('The interview and the direct link both open the selected Instagram Reel',()=>{
   const reel='https://www.instagram.com/reel/Dfz2XF9gCfH/';
   assert.equal(story.match(/<iframe/g)?.length,1);
-  assert.ok(story.includes('src="'+reel+'embed/"'));
+  assert.ok(story.includes('data-src="'+reel+'embed/"'));
   assert.ok(story.includes('href="'+reel+'"'));
-  assert.match(story, /loading="lazy"/);
+  assert.doesNotMatch(story, /<iframe[^>]*\ssrc=/);
+  assert.match(story, /aria-controls="film"/);
+  assert.match(story, /<dialog id="film"/);
+  assert.match(story, /بديت بالبقلاوة في داري/);
+  assert.match(story, /<img[^>]*lawahedh.webp/);
   assert.doesNotMatch(story,/turnPages|chapters/);
 });
 test('The interview has a localized title, credit and viewing link',()=>{
   const title = story.match(/<iframe title="([^"]+)"/)[1];
-  for (const text of [title,'Madame Lawahedh','se raconte','Entretien avec','Voir sur Instagram']){
+  for (const text of [title,'Madame Lawahedh','Voir l’entretien','Entretien avec','Voir sur Instagram']){
     assert.ok(story.includes(text));
     assert.match(tr(text),/\p{Script=Arabic}/u);
   }
